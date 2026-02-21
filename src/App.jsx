@@ -18,7 +18,7 @@ const projects = [
     icon: <Settings size={32} />,
     tag: "Dev Tool",
     path: "/kodnest-build-system",
-    link: "kodnest-build-system/"
+    link: "/kodnest-build-system/"
   },
   {
     title: "AI Resume Builder",
@@ -26,7 +26,7 @@ const projects = [
     icon: <FileText size={32} />,
     tag: "AI Powered",
     path: "/ai-resume-builder",
-    link: "ai-resume-builder/"
+    link: "/ai-resume-builder/"
   },
   {
     title: "Placement Readiness",
@@ -34,7 +34,7 @@ const projects = [
     icon: <Briefcase size={32} />,
     tag: "Career Ready",
     path: "/placement-readiness",
-    link: "placement-readiness/"
+    link: "/placement-readiness/"
   }
 ];
 
@@ -75,13 +75,16 @@ function App() {
 
       <div className="project-grid">
         {projects.map((project, index) => (
-          <motion.div
+          <motion.a
             key={index}
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             className="project-card"
+            style={{ textDecoration: 'none', color: 'inherit' }}
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 + (index * 0.1), duration: 0.6 }}
-            onClick={() => window.open(project.link, '_blank')}
           >
             <span className="badge">{project.tag}</span>
             <div className="icon-wrapper">
@@ -92,7 +95,7 @@ function App() {
             <div className="project-link">
               Explore Portal <ArrowRight size={18} />
             </div>
-          </motion.div>
+          </motion.a>
         ))}
       </div>
 
